@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victory Speech | Team Principal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="race-bg">
+
+    <div class="particles"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="Bruno Major.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" style="text-align: center;">
+        <header class="animate-slide">
+            <p class="pre-title">MESSAGE FROM PACARMU</p>
+            <h2 class="animate-glitch" style="font-family: 'Archivo Black'; letter-spacing: 2px;">I LOVE U</h2>
+        </header>
+
+        <section class="message-box animate-slide" style="margin-top: 30px; text-align: left; min-height: 200px;">
+            <p id="typing-message" style="line-height: 1.8; font-size: 1rem; white-space: pre-wrap; font-style: italic;"></p>
+        </section>
+
+        <div id="next-btn" class="animate-slide" style="margin-top: 40px; display: none;">
+            <a href="recap.html" class="btn-race">RANDOM RECAP →</a>
+        </div>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        const messageElement = document.getElementById("typing-message");
+        
+        // PESAN KAMU DI SINI (Gunakan tanda backtick ` di awal dan akhir agar bisa di-enter)
+        const textToType = `happy birthday sayangkuu asekk udah 19 tahunn selamatt lebih tuaa dari aku ya sayanggku berkurang juga umur kamuu tahun inii, thank u for being my love who always makes me feel loved yaa. aku bangga banget sama kamu sayangg semogaa sehat selalu, dilancarkan rezekinya, semua wishlistnya tercapai sayangg, stop jumawaaa harus rendah hati selaluu owkaii, jadi diri sendirii dan semoga selaluu diberi kebahagiaan dan lindungan dalam bentuk apapun ya sayangg🩵
+
+a wish for u on ur birthday, whatever u ask may u receive, whatever u seek may u find, whatever u wish may it be fulfilled on ur birthday and together, i hope u will walk on this journey knowing that u belong sayangg, i hope even if things sometime do not go ur way u will stop trying, u will not give up on urself and on ur thoughest days, i hope u will reminding your self of this word "u deserve better” kamu layak di sayanggg dan dirayakan dalam hal apapun
+
+sekalian aku mau minta maaf ya sayangg karna belum bisaa jadii partner yang baikk dan masih sangat banyak kurangnya sayang, maaf kalo masihh sukaa marah karna hal kecil dan jatuhnya kaya ngatur kamu meskipun memang aku ga bermaksud gitu semoga aku bisa banyak belajar dari kamuu jugaa sayangg makasi banyak udah sabar yaa, maafin cewemu yang trust issue berat ini🥺💗`;
+        
+        let index = 0;
+
+        function typeMessage() {
+            if (index < textToType.length) {
+                messageElement.innerHTML += textToType.charAt(index);
+                index++;
+                // Kecepatan mengetik diatur ke 35 supaya pas dengan panjang teks
+                setTimeout(typeMessage, 35); 
+            } else {
+                // Tampilkan tombol next setelah selesai mengetik semua
+                document.getElementById('next-btn').style.display = 'block';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            // Melanjutkan musik dari halaman sebelumnya
+            if (localStorage.getItem('musicPlaying') === 'true') {
+                const savedTime = localStorage.getItem('musicCurrentTime');
+                if (savedTime) bgMusic.currentTime = savedTime;
+                bgMusic.play().catch(e => console.log("Audio blocked"));
+            }
+            
+            // Jeda 1 detik sebelum mulai mengetik
+            setTimeout(typeMessage, 1000); 
+        });
+
+        // Simpan detik lagu terus menerus
+        setInterval(() => {
+            if (!bgMusic.paused) {
+                localStorage.setItem('musicCurrentTime', bgMusic.currentTime);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

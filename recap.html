@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podium Finish | Race Recap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body class="race-bg">
+
+    <div class="particles"></div>
+
+    <a href="#" onclick="resetRace()" class="btn-home">← EXIT PIT</a>
+
+    <div class="container">
+        <header class="recap-header animate-slide">
+            <p class="pre-title">INI HASIL AKU MENYELAM SAYANGG</p>
+            <h1 class="animate-glitch">BIRTHDAY BOY!</h1>
+            <div class="podium-line"></div>
+        </header>
+
+        <div class="recap-grid" style="margin-top: 40px;">
+            <div class="photo-frame animate-slide">
+                <img src="mini 1.jpeg" alt="Moment 1">
+                <div class="frame-label">LAP 1 - adik imut</div>
+            </div>
+            
+            <div class="photo-frame animate-slide" style="animation-delay: 0.2s;">
+                <img src="mini 2.jpeg" alt="Moment 2">
+                <div class="frame-label">LAP 2 - bokem</div>
+            </div>
+
+            <div class="photo-frame animate-slide center-bottom" style="animation-delay: 0.4s;">
+                <img src="us.jpeg" alt="Moment 3">
+                <div class="frame-label">LAP 3 - lovyou</div>
+            </div>
+        </div>
+
+        <footer class="animate-slide" style="margin-top: 80px; text-align: center;">
+            
+            <div style="margin-top: 20px;">
+                <a href="#" onclick="resetRace()" class="btn-race">RESTART THE RACE</a>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.7rem; color: #444; letter-spacing: 1px;">
+                &copy; dari cewe imut
+            </p>
+        </footer>
+    </div>
+
+    <audio id="bgMusicRecap" loop>
+        <source src="Bruno Major.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Fungsi untuk reset semua data saat kembali ke awal
+        function resetRace() {
+            localStorage.clear(); 
+            window.location.href = "index.html";
+        }
+
+        window.onload = function() {
+            // 1. Lanjutkan Musik dari detik terakhir di message.html
+            const finalMusic = document.getElementById('bgMusicRecap');
+            if (localStorage.getItem('musicPlaying') === 'true') {
+                const savedTime = localStorage.getItem('musicCurrentTime');
+                if (savedTime) {
+                    finalMusic.currentTime = savedTime;
+                }
+                finalMusic.play().catch(e => console.log("Audio play blocked"));
+            }
+
+            // 2. Jalankan Efek Confetti (Perayaan Kemenangan)
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff1801', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff1801', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        };
+    </script>
+</body>
+</html>
